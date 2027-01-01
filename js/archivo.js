@@ -499,9 +499,8 @@ function iniciarMenu() {
 
     boton.addEventListener('click', () => cambiar(!menu.classList.contains('abierto')));
 
-    buscarTodos('nav a, .marca', menu).forEach((enlace) => {
-        enlace.addEventListener('click', () => cambiar(false));
-    });
+    // Al regresar con el botón atrás, el menú aparece cerrado
+    addEventListener('pageshow', (evento) => evento.persisted && cambiar(false));
 
     document.addEventListener('keydown', (evento) => {
         if (evento.key === 'Escape' && menu.classList.contains('abierto')) {

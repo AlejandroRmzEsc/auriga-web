@@ -23,8 +23,12 @@
         <meta name="twitter:card" content="summary_large_image">
         <link rel="icon" href="assets/isotipo.svg" type="image/svg+xml">
         <link rel="apple-touch-icon" href="assets/icono.png">
+        <!-- Tipografías y contenido listos antes de mostrar la página -->
+        <link rel="preload" href="assets/anton.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
         <link rel="stylesheet" href="css/style.css">
         <link rel="stylesheet" href="css/colaboraciones.css">
+        <script src="js/archivo.js" defer blocking="render"></script>
     </head>
     <body>
         <a class="salto" href="#contenido">Ir al contenido</a>
@@ -110,7 +114,5 @@
                 </ul>
             </div>
         </footer>
-
-        <script src="js/archivo.js"></script>
     </body>
 </html>

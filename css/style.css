@@ -31,6 +31,14 @@
     --curva:cubic-bezier(0.2, 0.8, 0.2, 1)
 }
 
+/* Cambio suave entre páginas */
+@view-transition {
+    navigation:auto
+}
+::view-transition-group(root) {
+    animation-duration:0.22s
+}
+
 /* Base */
 * {
     box-sizing:border-box;
@@ -420,6 +428,9 @@ footer p a {
 }
 /* Para quien pide menos movimiento en su equipo */
 @media (prefers-reduced-motion: reduce) {
+    @view-transition {
+        navigation:none
+    }
     html {
         scroll-behavior:auto
     }
