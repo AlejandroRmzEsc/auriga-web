@@ -390,11 +390,32 @@ footer p a {
         width:80px
     }
 }
-/* En celular, el logo y las redes comparten renglón */
+/* En celular: logo y redes en un renglón, y cada dato abajo con su línea */
 @media (max-width: 700px) {
+    footer {
+        gap:24px;
+        align-items:center;
+        padding-block:36px 32px
+    }
     footer > :nth-child(2), footer > :nth-child(3) {
         grid-column:1/-1;
-        order:1
+        order:1;
+        padding-top:24px;
+        border-top:1px solid rgb(243 238 234 / 0.25)
+    }
+    footer > :last-child {
+        justify-self:end
+    }
+    /* Los iconos ya dicen qué son; el título queda para lectores de pantalla */
+    footer > :last-child h2 {
+        position:absolute;
+        width:1px;
+        height:1px;
+        overflow:hidden;
+        clip-path:inset(50%)
+    }
+    footer .redes {
+        margin:0 -10px 0 0
     }
 }
 /* Para quien pide menos movimiento en su equipo */
