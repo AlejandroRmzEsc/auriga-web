@@ -1,0 +1,331 @@
+/* DIRECTORIO: buscador, filtros y cards de los locales */
+
+/* Buscador y filtros */
+.titulo {
+    padding-bottom:28px
+}
+.filtros {
+    display:grid;
+    gap:30px;
+    padding-block:0 32px
+}
+.oculto {
+    position:absolute;
+    width:1px;
+    height:1px;
+    overflow:hidden;
+    clip-path:inset(50%)
+}
+.buscar {
+    position:relative;
+    max-width:640px
+}
+.buscar input {
+    width:100%;
+    min-height:60px;
+    padding:12px 22px;
+    border:2px solid var(--morado);
+    border-radius:var(--radio);
+    background:#fff;
+    color:var(--morado);
+    font-size:18px
+}
+.buscar input::placeholder {
+    color:#6a5b8f;
+    opacity:1
+}
+.por-plan {
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:12px
+}
+.por-plan button {
+    display:flex;
+    align-items:center;
+    gap:14px;
+    min-height:84px;
+    padding:14px 20px;
+    border-radius:var(--radio);
+    color:var(--morado);
+    font-family:var(--titulo);
+    font-size:clamp(20px, 1.9vw, 28px);
+    text-transform:uppercase;
+    transition:box-shadow 0.16s, opacity 0.16s
+}
+.por-plan svg {
+    width:42px;
+    height:42px
+}
+.por-plan [aria-pressed="true"] {
+    box-shadow:0 0 0 4px var(--crema), 0 0 0 7px var(--morado)
+}
+.hay-plan .por-plan [aria-pressed="false"] {
+    opacity:0.5
+}
+
+/* Lista */
+.lista {
+    padding-top:0
+}
+.cuenta {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:12px;
+    min-height:44px;
+    margin-bottom:8px
+}
+.cuenta button {
+    min-height:44px;
+    padding:0 6px;
+    text-decoration:underline
+}
+.locales {
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:clamp(14px, 2.4vw, 40px)
+}
+.locales .vacio {
+    grid-column:1/-1
+}
+
+/* El espacio de cada local no cambia; la tarjeta crece encima */
+.local {
+    --crece:1.2;
+    position:relative;
+    z-index:0;
+    height:270px;
+    color:var(--morado);
+    transition:z-index 0s 0.4s, scale 0.4s var(--curva), opacity 0.3s
+}
+.local.abierto {
+    z-index:5;
+    transition-delay:0s
+}
+/* Al pasar de una a otra, la que se cierra baja de capa al instante */
+.hay-abierto .local:not(.abierto) {
+    scale:0.95;
+    opacity:0.4;
+    transition-delay:0s
+}
+.tarjeta {
+    position:absolute;
+    inset:0 0 auto;
+    min-height:100%;
+    padding:26px;
+    border-radius:var(--radio-card);
+    overflow:hidden;
+    cursor:pointer;
+    transform-origin:var(--origen, center) top;
+    transition:transform 0.45s var(--curva), box-shadow 0.45s
+}
+.abierto .tarjeta {
+    transform:scale(var(--crece));
+    box-shadow:0 0 0 3px #fff, 0 18px 60px rgb(61 43 107 / 0.4)
+}
+.tarjeta:has(h2 button:focus-visible) {
+    outline:3px solid var(--lila);
+    outline-offset:4px
+}
+.tarjeta > :not(.fondo, .foto, .mas) {
+    position:relative
+}
+.tarjeta .fondo {
+    right:-70px;
+    top:52px;
+    width:190px;
+    transition:rotate 0.6s var(--curva), translate 0.6s var(--curva)
+}
+.abierto .fondo {
+    rotate:90deg;
+    translate:-14px 0
+}
+.icono svg {
+    width:56px;
+    height:56px;
+    margin-bottom:64px
+}
+.mas {
+    position:absolute;
+    right:24px;
+    top:24px;
+    width:24px;
+    transition:rotate 0.35s var(--curva)
+}
+.abierto .mas {
+    rotate:45deg
+}
+.local h2 {
+    font-size:clamp(26px, 2vw, 32px)
+}
+.local h2 button {
+    outline:0;
+    text-align:left;
+    text-transform:inherit
+}
+.giro {
+    margin-top:4px;
+    font-weight:500
+}
+.detalle {
+    display:grid;
+    grid-template-rows:0fr;
+    visibility:hidden;
+    cursor:auto;
+    transition:grid-template-rows 0.45s var(--curva), visibility 0s 0.45s
+}
+.abierto .detalle {
+    grid-template-rows:1fr;
+    visibility:visible;
+    transition-delay:0s
+}
+.detalle > div {
+    min-height:0;
+    overflow:hidden
+}
+.detalle > div > p {
+    padding-top:16px
+}
+.detalle dl {
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:6px 16px;
+    margin-top:14px
+}
+.detalle dt {
+    font-weight:600
+}
+.detalle ul {
+    display:flex;
+    flex-wrap:wrap;
+    gap:4px 14px
+}
+
+/* Local con foto: vidrio esmerilado con el color de su plan */
+.con-foto {
+    --color:var(--turquesa);
+    --vidrio:color-mix(in srgb, var(--color) 72%, transparent);
+    --esmerilado:blur(12px) saturate(0.45) brightness(1.6);
+    display:flex;
+    flex-direction:column
+}
+.con-foto.p-momentos {
+    --color:var(--naranja)
+}
+.con-foto.p-encuentros {
+    --color:var(--azul)
+}
+.con-foto.p-experiencias {
+    --color:var(--amarillo)
+}
+.foto, .foto::after, .foto img {
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover
+}
+/* Sobresale para que el desenfoque no marque las orillas */
+.tarjeta .foto {
+    inset:-16px;
+    width:auto;
+    height:auto
+}
+.foto::after {
+    content:"";
+    background:linear-gradient(135deg, rgb(255 255 255 / 0.4), transparent 50%), var(--vidrio);
+    -webkit-backdrop-filter:var(--esmerilado);
+    backdrop-filter:var(--esmerilado);
+    opacity:0;
+    transition:opacity 0.45s
+}
+.abierto .foto::after {
+    opacity:1
+}
+.con-foto .icono {
+    opacity:0;
+    transition:opacity 0.3s
+}
+.abierto .con-foto .icono {
+    opacity:1
+}
+.con-foto .icono svg {
+    margin-bottom:24px
+}
+/* Cerrada, el nombre y el signo van sobre su propio vidrio */
+.con-foto .rotulo {
+    align-self:flex-start;
+    isolation:isolate;
+    margin-top:auto
+}
+.con-foto .rotulo::before, .con-foto .mas {
+    --claro:blur(5px) brightness(1.35);
+    border:1px solid rgb(255 255 255 / 0.6);
+    background:color-mix(in srgb, color-mix(in srgb, var(--color) 45%, #fff) 38%, transparent);
+    -webkit-backdrop-filter:var(--claro);
+    backdrop-filter:var(--claro)
+}
+.con-foto .rotulo::before {
+    content:"";
+    position:absolute;
+    inset:-10px -14px;
+    z-index:-1;
+    border-radius:12px;
+    transition:opacity 0.3s
+}
+.abierto .rotulo::before {
+    opacity:0
+}
+.con-foto .mas {
+    right:16px;
+    top:16px;
+    width:40px;
+    padding:9px;
+    border-radius:50%
+}
+
+/* Las cards de las orillas crecen hacia adentro */
+@media (min-width: 1001px) {
+    .local:nth-child(3n + 1) {
+        --origen:left
+    }
+    .local:nth-child(3n) {
+        --origen:right
+    }
+}
+@media (min-width: 701px) and (max-width: 1000px) {
+    .local:nth-child(odd) {
+        --origen:left
+    }
+    .local:nth-child(even) {
+        --origen:right
+    }
+}
+@media (max-width: 1000px) {
+    .por-plan, .locales {
+        grid-template-columns:1fr 1fr
+    }
+}
+@media (max-width: 700px) {
+    .por-plan button {
+        gap:10px;
+        min-height:72px;
+        padding:10px 14px
+    }
+    .por-plan svg {
+        width:32px;
+        height:32px
+    }
+    .locales {
+        grid-template-columns:1fr
+    }
+    .local {
+        --crece:1.04;
+        height:220px
+    }
+    .icono svg {
+        width:48px;
+        height:48px;
+        margin-bottom:36px
+    }
+}

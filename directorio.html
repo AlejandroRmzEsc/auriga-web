@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Directorio | Áuriga San Pedro</title>
+        <meta
+            name="description"
+            content="Encuentra restaurantes, islas, entretenimiento y tiendas de Áuriga San Pedro.">
+        <meta name="theme-color" content="#3D2B6B">
+        <link rel="canonical" href="https://aurigasanpedro.mx/directorio.html">
+        <!-- Vista previa al compartir -->
+        <meta property="og:type" content="website">
+        <meta property="og:locale" content="es_MX">
+        <meta property="og:site_name" content="Áuriga San Pedro">
+        <meta property="og:title" content="Directorio | Áuriga San Pedro">
+        <meta property="og:description" content="Encuentra restaurantes, islas, entretenimiento y tiendas de Áuriga San Pedro.">
+        <meta property="og:url" content="https://aurigasanpedro.mx/directorio.html">
+        <meta property="og:image" content="https://aurigasanpedro.mx/assets/compartir.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="Áuriga San Pedro: tu experiencia aquí">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="icon" href="assets/isotipo.svg" type="image/svg+xml">
+        <link rel="apple-touch-icon" href="assets/icono.png">
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/directorio.css">
+    </head>
+    <body>
+        <a class="salto" href="#contenido">Ir al contenido</a>
+        <!-- Menú -->
+        <header class="menu">
+            <a class="marca" href="index.html">
+                <img src="assets/logo-claro.svg" alt="Áuriga, inicio" width="112" height="84">
+            </a>
+            <button class="abrir" type="button" aria-expanded="false" aria-controls="menu">
+                Menú
+            </button>
+            <nav id="menu" aria-label="Principal">
+                <ul>
+                    <li><a href="directorio.html" aria-current="page">Explora</a></li>
+                    <li><a href="eventos.html">Eventos</a></li>
+                    <li><a href="visitanos.html">Visítanos</a></li>
+                    <li><a href="colaboraciones.html">Colaboraciones</a></li>
+                </ul>
+                <a class="boton" href="contacto.html">Contáctanos</a>
+            </nav>
+        </header>
+        <main id="contenido">
+            <!-- Título -->
+            <section class="titulo interior"><h1>Directorio</h1></section>
+            <!-- Filtros -->
+            <section class="filtros" aria-label="Filtros">
+                <div class="buscar">
+                    <label class="oculto" for="buscar">Buscar en el directorio</label>
+                    <input
+                        id="buscar"
+                        type="search"
+                        placeholder="Busca por nombre, giro o antojo"
+                        autocomplete="off">
+                </div>
+                <div class="por-plan" role="group" aria-label="Filtrar por plan">
+                    <button type="button" class="p-sabores" data-plan="sabores">
+                        <span data-figura="restaurante"></span>
+                        Sabores
+                    </button>
+                    <button type="button" class="p-momentos" data-plan="momentos">
+                        <span data-figura="cine"></span>
+                        Momentos
+                    </button>
+                    <button type="button" class="p-encuentros" data-plan="encuentros">
+                        <span data-figura="bienestar"></span>
+                        Encuentros
+                    </button>
+                    <button type="button" class="p-experiencias" data-plan="experiencias">
+                        <span data-figura="tiendas"></span>
+                        Experiencias
+                    </button>
+                </div>
+            </section>
+            <!-- Lista de locales -->
+            <section class="lista" aria-label="Locales">
+                <div class="cuenta">
+                    <output></output>
+                    <button type="button" hidden>Quitar filtros</button>
+                    <span class="nota">
+                        Lista de prensa de 2024, falta confirmar qué locales siguen
+                    </span>
+                </div>
+                <div class="locales"></div>
+            </section>
+        </main>
+        <!-- Pie de página -->
+        <footer class="oscuro">
+            <img src="assets/logo-claro.svg" alt="Áuriga" width="150" height="113">
+            <div>
+                <h2>Visítanos</h2>
+                <p data-direccion></p>
+                <p><a data-maps target="_blank" rel="noopener">Cómo llegar</a></p>
+            </div>
+            <div>
+                <h2>Contacto</h2>
+                <p><a data-correo="general"></a></p>
+                <p data-correo-nota></p>
+            </div>
+            <div>
+                <h2>Síguenos</h2>
+                <ul class="redes">
+                    <li>
+                        <a
+                            href="https://www.instagram.com/aurigasanpedro"
+                            target="_blank"
+                            rel="noopener"
+                            aria-label="Instagram de Áuriga"
+                            data-figura="instagram"
+                        ></a>
+                    </li>
+                    <li>
+                        <a
+                            href="https://www.facebook.com/aurigasanpedro"
+                            target="_blank"
+                            rel="noopener"
+                            aria-label="Facebook de Áuriga"
+                            data-figura="facebook"
+                        ></a>
+                    </li>
+                </ul>
+            </div>
+        </footer>
+
+        <script src="js/archivo.js"></script>
+    </body>
+</html>

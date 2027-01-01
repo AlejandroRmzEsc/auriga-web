@@ -1,0 +1,47 @@
+/* VISÍTANOS: mapa con sus datos a un lado */
+
+.ubicacion > p {
+    max-width:42ch;
+    margin-top:16px;
+    font-size:19px
+}
+.plano {
+    display:grid;
+    grid-template-columns:1.9fr 1fr;
+    margin-top:clamp(32px, 4vw, 64px);
+    border-radius:var(--radio-card);
+    overflow:hidden
+}
+.mapa {
+    min-height:clamp(340px, 34vw, 520px);
+    overflow:hidden;
+    background:var(--azul)
+}
+/* Se recorre 64px para ocultar la miniatura de satélite */
+.mapa iframe {
+    display:block;
+    width:calc(100% + 64px);
+    height:100%;
+    margin-left:-64px;
+    border:0
+}
+.datos {
+    padding:clamp(24px, 3vw, 48px);
+    background:var(--amarillo)
+}
+.datos dt {
+    font-weight:700
+}
+.datos dd {
+    margin:4px 0 24px
+}
+.datos .boton {
+    justify-content:center;
+    width:100%;
+    margin-top:8px
+}
+@media (max-width: 1000px) {
+    .plano {
+        grid-template-columns:1fr
+    }
+}

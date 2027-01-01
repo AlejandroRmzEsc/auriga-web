@@ -1,0 +1,100 @@
+/* CONTACTO: título con figura y formulario */
+
+.contacto {
+    position:relative;
+    display:grid;
+    grid-template-columns:1fr 1.2fr;
+    gap:clamp(32px, 6vw, 110px);
+    min-height:100svh;
+    overflow:clip
+}
+.contacto em {
+    display:block
+}
+.dibujo {
+    width:min(80%, 380px);
+    margin-top:56px;
+    rotate:calc((var(--t, 0.5) - 0.5) * 60deg)
+}
+fieldset {
+    margin-bottom:26px;
+    border:0
+}
+legend, .campo label {
+    display:block;
+    margin-bottom:10px;
+    font-weight:600
+}
+
+/* Opciones: la elegida se pinta de amarillo */
+.opciones, .dos {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px
+}
+.opciones label {
+    position:relative;
+    display:flex;
+    align-items:center;
+    min-height:64px;
+    padding:12px 18px;
+    border:2px solid;
+    border-radius:var(--radio);
+    line-height:1.25;
+    cursor:pointer;
+    transition:background-color 0.16s, color 0.16s;
+    font-weight:500
+}
+.opciones input {
+    position:absolute;
+    inset:0;
+    opacity:0
+}
+.opciones label:has(:checked) {
+    border-color:var(--amarillo);
+    background:var(--amarillo);
+    color:var(--morado);
+    font-weight:600
+}
+.opciones label:has(:focus-visible) {
+    outline:3px solid var(--menta);
+    outline-offset:3px
+}
+
+/* Campos */
+.dos {
+    gap:0 16px
+}
+.campo {
+    margin-bottom:20px
+}
+.campo input, .campo textarea {
+    display:block;
+    width:100%;
+    min-height:52px;
+    padding:12px 16px;
+    border:2px solid var(--linea);
+    border-radius:var(--radio);
+    background:#fff
+}
+.campo textarea {
+    min-height:120px;
+    resize:vertical
+}
+
+@media (max-width: 1000px) {
+    .contacto {
+        grid-template-columns:1fr
+    }
+    .dibujo {
+        display:none
+    }
+}
+@media (max-width: 460px) {
+    .dos {
+        grid-template-columns:1fr
+    }
+    .opciones label {
+        padding:10px 14px
+    }
+}
